@@ -1,95 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-        <link rel="icon" href="./The_Globe_Media/GlobeIcon.png" sizes="64x64" type="image/png"/>
-        <title>Arush's</title>
-        <link rel="stylesheet" href="./style.css"/>
-    </head>
-    <body class="sour-gummy">
+<!--
+  ============================================================
+  WHERE TO WRITE YOUR CONTENT
+  Press Ctrl+F and search for one of these words:
 
-        <canvas id="canvas"></canvas>
+    FILL-CAREER-INTRO       a short text at the top of Career
+    FILL-COMPANY            Career, Company
+    FILL-RESEARCH           Career, Research
+    FILL-EDUCATION          Career, Education
+    FILL-JOURNAL            Journal
+    FILL-TRAINING           Training
+    FILL-HOBBY-INTRO        a short text above your hobbies
+    FILL-PROJECTS-INTRO     a short text above your projects
 
-        <!--loading page design-->
-        <div class="loading-background">
-            <div class="loading-container">
-                <!--This will be the sun at the middle-->
-                <div class="sun"><img src="./The_Globe_Media/sun-loading-image.png" alt=""></div>
-                <!--This will be earth that will rotate around the sun. On full rotation the loading stops-->
-                <div class="earth"><img src="./The_Globe_Media/earth-loading-image.png" alt=""></div>
-            </div>
-        </div>
-            
+  Projects and hobbies themselves are in content.js.
 
-        <!--Start Button-->
-        <div class="start-button-container">
-            <div class="start-button"></div>
-        </div>
-        <div class="arush-start-button-container">
-            <div class="arush-start-button">
-                <img class="start-image" src="./The_Globe_Media/ArushIcon.png" alt="">
-            </div>
-        </div>
+  PICTURES: every section has one picture. Save it with the name shown
+  in the section (for example The_Globe_Media/career.jpg) and it appears.
 
-        <!--Rotation button-->
-        <div class="rotation-button">
-            <img src="./The_Globe_Media/Globe_Spin.png" alt="">
-        </div>
+  An empty section shows "Coming soon" until you write something in it.
+  ============================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arush Raju Chinchkhede | Compressible Aerodynamics</title>
+  <meta name="description" content="Arush Raju Chinchkhede, graduate researcher in compressible aerodynamics and IIT Kanpur alumnus. Explore projects in fluid simulation, machine learning and software on an interactive globe.">
+  <meta name="theme-color" content="#000071">
+  <meta property="og:title" content="Arush Raju Chinchkhede">
+  <meta property="og:description" content="Graduate researcher in compressible aerodynamics. Explore my projects on an interactive globe.">
+  <meta property="og:url" content="https://hi-arush.com/">
+  <meta property="og:image" content="https://hi-arush.com/The_Globe_Media/Website_image.png">
+  <link rel="icon" href="./The_Globe_Media/GlobeIcon.png" sizes="64x64" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400..800&display=swap">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-view="loading">
 
-        <!--Two Dimensional Button-->
-        <div class="two_D-button">
-            <img src="./The_Globe_Media/Two_Dimensional_Icon.png" alt="">
-        </div>
+  <canvas id="canvas" aria-label="Interactive 3D globe. The menu opens the same sections as buttons."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="who">
+      <h1>Arush Raju Chinchkhede</h1>
+      <p>Graduate Researcher, Compressible Aerodynamics</p>
+    </div>
+    <div class="tools">
+      <button id="btn-2d" class="tool globe-only" title="2D website"><img src="./The_Globe_Media/Two_Dimensional_Icon.png" alt="">2D website</button>
+      <button id="btn-tunnel" class="tool" title="Wind tunnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h10M2 12h7M2 17h10M15 7c5 0 6 3 7 3M15 17c5 0 6-3 7-3"/><circle cx="13" cy="12" r="2.6"/></svg>Wind tunnel</button>
+      <button id="btn-spin" class="tool globe-only" title="Stop or start the globe" aria-pressed="true"><img src="./The_Globe_Media/Globe_Spin.png" alt="">Spin</button>
+      <button id="btn-sound" class="tool" title="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="waves" d="M16.5 8.5c2 2 2 5 0 7M19 6c3.5 3.5 3.5 8.5 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>Sound</button>
+      <a id="to-globe" class="tool flat-only" href="./index.html">3D globe</a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#career" data-section="career">Career</a>
+    <a href="#projects" data-section="projects">Projects</a>
+    <a href="#journal" data-section="journal">Journal</a>
+    <a href="#training" data-section="training">Training</a>
+    <a href="#hobby" data-section="hobby">Hobby</a>
+  </nav>
+
+  <p id="hint" class="globe-only">Drag to turn the globe. Tap anything on it.</p>
+
+  <!-- ==================== YOUR SECTIONS START HERE ==================== -->
+  <main id="sections">
+    <button id="panel-close" class="globe-only">Close</button>
+
+    <section id="about" class="flat-only"></section>
 
 
-        <!--Footer-->
-        <div class="footer-container">
-            <div class="footer-position">
-                <div class="footer">
-                    <div class="item_dash">
-                        <a target="_blank" href="https://in.linkedin.com/in/arush-chinchkhede"><img class="linkedin logo" src="./The_Globe_Media/InBug-White.png" alt=""></a>
-                    </div>
-                    <div class="item_dash">
-                        <a target="_blank" href="https://youtube.com/@arush_chinchkhede"><img class="youtube logo" src="./The_Globe_Media/YouTube.png" style="transform: scale(1.2);"></a>
-                    </div>
-                    <div class="item_dash">
-                        <a target="_blank" href="https://github.com/arushraju"><img class="github logo" src="./The_Globe_Media/github-mark-white.svg" alt=""></a>
-                    </div>
-                    <div class="item_dash">
-                        <a target="_blank" href="mailto:arushc123@gmail.com"><img class="email logo" src="./The_Globe_Media/Email.png" alt=""></a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- ==================== CAREER ==================== -->
+    <section id="career">
+      <h2>Career</h2>
+      <!-- Picture: save it as The_Globe_Media/career.jpg -->
+      <img class="picture" src="./The_Globe_Media/career.jpg" alt="">
 
-        <!--Pop up-->
-        <div class="pop-up-position">
-            <div class="pop-up-container">
-                <div class="pop-up">
-                    <div class="heading item"></div>
-                    <div class="image item"><img class="the-image" src="" alt=""></div>
-                    <div class="content item"></div>
-                    <div class="last item">
-                        <div class="link"><a target="_blank" class="the-link" href="">Link</a></div>
-                        <div class="exit"><button class="exit-button">Exit</button></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <script type="importmap">
-            {
-                "imports": {
-                    "three": "https://cdn.jsdelivr.net/npm/three@v0.149.0/build/three.module.js",
-                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.149.0/examples/jsm/",
-                    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
-                }
-            }
-        </script>
-        <script type="module" src="main.js"></script>
-    </body>
+      <div class="intro">
+        <!-- FILL-CAREER-INTRO: replace this line with your text, for example <p>Where I have worked and studied.</p> -->
+      </div>
+
+      <h3 id="career-company">Company</h3>
+      <div class="fill">
+        <!-- FILL-COMPANY: write below this line. Copy the example once for each company.
+
+        <article class="post">
+          <h4>Role, Company name</h4>
+          <p class="when">June 2026 to August 2026</p>
+          <p>What you worked on and what came out of it.</p>
+        </article>
+
+        -->
+      </div>
+
+      <h3 id="career-research">Research</h3>
+      <div class="fill">
+        <!-- FILL-RESEARCH: write below this line. Copy the example once for each position.
+
+        <article class="post">
+          <h4>Role, Lab or professor</h4>
+          <p class="when">2026 to now</p>
+          <p>Your topic, your method and any paper.</p>
+        </article>
+
+        -->
+      </div>
+
+      <h3 id="career-education">Education</h3>
+      <div class="fill">
+        <!-- FILL-EDUCATION: write below this line. Copy the example once for each degree.
+
+        <article class="post">
+          <h4>Degree, University</h4>
+          <p class="when">2022 to 2026</p>
+          <p>Main subjects, thesis or anything you are proud of.</p>
+        </article>
+
+        -->
+      </div>
+    </section>
+
+
+    <!-- ==================== PROJECTS ====================
+         The projects are in content.js. The list and the filters fill themselves. -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <!-- Picture: save it as The_Globe_Media/projects.jpg -->
+      <img class="picture" src="./The_Globe_Media/projects.jpg" alt="">
+
+      <div class="intro">
+        <!-- FILL-PROJECTS-INTRO: replace this line with your text -->
+      </div>
+
+      <div class="filters">
+        <label>Time
+          <select id="f-time"></select>
+        </label>
+        <label>Purpose
+          <select id="f-purpose"></select>
+        </label>
+        <label>Subject
+          <select id="f-subject"></select>
+        </label>
+      </div>
+      <p id="f-count" role="status"></p>
+      <div id="project-list" class="list"></div>
+    </section>
+
+
+    <!-- ==================== JOURNAL ==================== -->
+    <section id="journal">
+      <h2>Journal</h2>
+      <!-- Picture: save it as The_Globe_Media/journal.jpg -->
+      <img class="picture" src="./The_Globe_Media/journal.jpg" alt="">
+
+      <div class="fill">
+        <!-- FILL-JOURNAL: write below this line. Copy the example once for each entry, newest first.
+
+        <article class="post">
+          <h4>Title of the entry</h4>
+          <p class="when">24 December 2026</p>
+          <p>Your text.</p>
+        </article>
+
+        -->
+      </div>
+    </section>
+
+
+    <!-- ==================== TRAINING ==================== -->
+    <section id="training">
+      <h2>Training</h2>
+      <!-- Picture: save it as The_Globe_Media/training.jpg -->
+      <img class="picture" src="./The_Globe_Media/training.jpg" alt="">
+
+      <div class="fill">
+        <!-- FILL-TRAINING: write below this line. Copy the example once for each course, workshop or certificate.
+             Your old "Study Notes" text is kept here for you:
+             "I have curated all my notes from the subjects I have learned and created a website where you can find them all."
+
+        <article class="post">
+          <h4>Course or workshop</h4>
+          <p class="when">Organiser, 2026</p>
+          <p>What you learned.</p>
+        </article>
+
+        -->
+      </div>
+    </section>
+
+
+    <!-- ==================== HOBBY ====================
+         The hobbies are in content.js. -->
+    <section id="hobby">
+      <h2>Hobby</h2>
+      <!-- Picture: save it as The_Globe_Media/hobby.jpg -->
+      <img class="picture" src="./The_Globe_Media/hobby.jpg" alt="">
+
+      <div class="intro">
+        <!-- FILL-HOBBY-INTRO: replace this line with your text -->
+      </div>
+      <div id="hobby-list" class="list"></div>
+    </section>
+  </main>
+  <!-- ==================== YOUR SECTIONS END HERE ==================== -->
+
+  <footer class="links" aria-label="Links">
+    <a target="_blank" rel="noopener" href="https://in.linkedin.com/in/arush-chinchkhede"><img src="./The_Globe_Media/InBug-White.png" alt=""><span>LinkedIn</span></a>
+    <a target="_blank" rel="noopener" href="https://github.com/arushraju"><img src="./The_Globe_Media/github-mark-white.svg" alt=""><span>GitHub</span></a>
+    <a target="_blank" rel="noopener" href="https://youtube.com/@arush_chinchkhede"><img src="./The_Globe_Media/YouTube.png" alt=""><span>YouTube</span></a>
+    <a target="_blank" rel="noopener" href="mailto:arushc123@gmail.com"><img src="./The_Globe_Media/Email.png" alt=""><span>Email</span></a>
+  </footer>
+
+  <!-- The snowman's phone: this is laid exactly over the phone screen in the 3D scene -->
+  <div id="phone" hidden><iframe title="2D website" data-src="./index.html?view=2d"></iframe></div>
+  <div id="focus-bar" hidden>
+    <button id="focus-back" class="primary">Back to the globe</button>
+    <a id="focus-open" class="button" href="./index.html?view=2d">Open full page</a>
+  </div>
+
+  <!-- Loading screen: air flows round the sun while the earth makes one trip -->
+  <section id="loader" aria-label="Start">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="orbit">
+      <img class="sun" src="./The_Globe_Media/sun-loading-image.png" alt="">
+      <div class="arm" aria-hidden="true"><img class="earth" src="./The_Globe_Media/earth-loading-image.png" alt=""></div>
+      <button id="btn-start" disabled aria-label="Enter with sound"><img src="./The_Globe_Media/ArushIcon.png" alt=""></button>
+    </div>
+    <h2>Arush Raju Chinchkhede</h2>
+    <p>Graduate Researcher, Compressible Aerodynamics</p>
+    <p id="load-text" role="status">Loading the globe</p>
+    <div class="enter">
+      <button id="enter-sound" class="primary" disabled>Enter with sound</button>
+      <button id="enter-quiet" disabled>Enter without sound</button>
+    </div>
+    <a class="quick" href="./index.html?view=2d">Go straight to the 2D website</a>
+  </section>
+
+  <dialog id="card" aria-labelledby="card-title">
+    <img id="card-image" alt="">
+    <h2 id="card-title"></h2>
+    <p id="card-tags" class="when"></p>
+    <div id="card-body"></div>
+    <div class="card-actions">
+      <a id="card-link" class="button primary" target="_blank" rel="noopener">Open project</a>
+      <button id="card-tunnel">Try the wind tunnel</button>
+      <button id="card-prev">Previous</button>
+      <button id="card-next">Next</button>
+      <button id="card-close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="tunnel" aria-labelledby="tunnel-title">
+    <div class="tunnel-head">
+      <h2 id="tunnel-title">Wind tunnel</h2>
+      <button id="tunnel-close">Close</button>
+    </div>
+    <canvas id="tunnel-canvas" aria-label="Live flow simulation. Drag the obstacle, or move it with the arrow keys." tabindex="0"></canvas>
+    <div class="tunnel-controls">
+      <label>Obstacle
+        <select id="t-shape">
+          <option value="cylinder">Cylinder</option>
+          <option value="square">Square</option>
+          <option value="airfoil">Airfoil</option>
+          <option value="plate">Flat plate</option>
+        </select>
+      </label>
+      <label>Show
+        <select id="t-view">
+          <option value="vorticity">Vorticity</option>
+          <option value="speed">Speed</option>
+        </select>
+      </label>
+      <label>Wind <input id="t-wind" type="range" min="4" max="12" value="10"></label>
+      <label>Size <input id="t-size" type="range" min="6" max="16" value="10"></label>
+      <button id="t-reset">Restart</button>
+    </div>
+    <p class="tunnel-note">Drag the obstacle and watch its wake. <span id="t-re"></span> This is a small lattice Boltzmann simulation running live in your browser, made to play with and not for engineering use.</p>
+  </dialog>
+
+  <noscript><style>#loader{display:none!important}</style></noscript>
+  <script type="module" src="./app.js"></script>
+  <script>
+    // Last safety net: if the scripts never start, say so
+    setTimeout(function () {
+      if (!window.siteStarted) document.getElementById('load-text').textContent = 'This is taking a while. You can use the links below.';
+    }, 8000);
+  </script>
+</body>
 </html>
